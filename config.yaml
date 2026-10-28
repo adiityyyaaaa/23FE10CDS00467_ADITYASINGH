@@ -1,0 +1,50 @@
+# ============================================================
+# Multi-Agent Research Assistant — Configuration
+# ============================================================
+
+gemini:
+  model: "gemini-1.5-flash"
+  temperature: 0.75
+  max_output_tokens: 2048
+  top_p: 0.95
+
+agents:
+  researcher:
+    num_subquestions: 6
+    depth: "comprehensive"
+    output_format: "json"
+
+  analyst:
+    focus:
+      - "key_themes"
+      - "contradictions"
+      - "evidence_gaps"
+      - "confidence_scores"
+    output_format: "json"
+
+  writer:
+    style: "academic"
+    sections:
+      - "executive_summary"
+      - "background"
+      - "key_findings"
+      - "critical_analysis"
+      - "implications"
+      - "conclusion"
+    output_format: "markdown"
+
+  fact_checker:
+    strictness: "high"
+    confidence_threshold: 0.75
+    output_format: "json"
+
+ui:
+  theme: "dark"
+  streaming: true
+  show_agent_thinking: true
+  max_display_chars: 5000
+
+output:
+  default_format: "markdown"
+  enable_pdf: true
+  report_directory: "reports"
